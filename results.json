@@ -1,0 +1,8 @@
+{
+  "X_MAX": 20000000,
+  "table_gz_sha256": "e4360e22bd5d3d3c0ca15cad652907468026289a96f0845b57aa2c4f2d7dbc00",
+  "table_raw_sha256": "823758384b258ca25fac2cf8ee53cbd3fbf41e2a52bf7a81631c077ea5e4114f",
+  "hash_a_1072": "88a1d23fc8776050",
+  "hash_b_1072": "88a1d23fc8776050",
+  "problem": 1072
+}

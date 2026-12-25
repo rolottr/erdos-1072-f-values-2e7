@@ -1,0 +1,22 @@
+{
+  "constants": {
+    "F_EQ_PM1": "450086",
+    "F_EQ_PM1_PCT": "35.423",
+    "F_LE_3P4": "760570",
+    "F_LE_P2": "693010",
+    "F_LE_P2_PCT": "54.542",
+    "F_LE_P4": "281671",
+    "F_LE_P8": "149878",
+    "HASH_AB": "88a1d23fc8776050",
+    "HIGH_CHECKED": "25",
+    "MIN_GAP_GT10M": "199",
+    "MIN_GAP_GT10M_P": "15347741",
+    "MIN_GAP_GT1M": "91",
+    "MIN_GAP_GT1M_P": "1851917",
+    "N_PRIMES": "1270607",
+    "SMALL_CHECKED": "1227",
+    "TABLE_GZ_SHA256": "e4360e22bd5d3d3c0ca15cad652907468026289a96f0845b57aa2c4f2d7dbc00",
+    "X_MAX": "20000000"
+  },
+  "script_sha256": "4719bfe6bb6c2218535d9c1070243d12037cb10d74bf671a39fc94222ba26e20"
+}
