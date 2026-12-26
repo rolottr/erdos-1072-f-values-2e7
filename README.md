@@ -6,9 +6,12 @@
 > primes $p$, and (ii) $f(p)/p \to 0$ for almost all primes $p$. Nothing asymptotic is proved
 > here. What is certified here is a **100%-dual-verified exact table of $f(p)$ for every prime
 > $p \le \text{<!-- const:X_MAX -->20000000<!-- /const -->}$** (`<!-- const:N_PRIMES -->1270607<!-- /const -->`
-> primes — **2× beyond** `backlands420`'s December 23, 2026 $10^7$ frontier, **20× beyond**
+> primes), providing a **new exact extension over $(10^7, 2 \times 10^7]$** (`606,028` new primes
+> above $10^7$) together with **100% independent confirmation for all `664,579` primes
+> $p \le 10^7$** — **2× beyond** Yi Yu's December 9, 2026 Zenodo record
+> (`10.5281/zenodo.25015701`) and `backlands420`'s December 23, 2026 $10^7$ frontier, **20× beyond**
 > Bitmatico's $10^6$ table, and **40× beyond** the erdosproblemaday.com $5 \times 10^5$ working
-> report), with **100% full cross-verification** across every single prime (not a sample).
+> report — with **100% full cross-verification** across every single prime (not a sample).
 
 ## Main results
 
@@ -53,7 +56,9 @@ $5 \le p \le 2 \times 10^7$ and agreed **byte-for-byte** (dual 64-bit hash
 
 ## Verify
 
-Python 3.9+ standard library only (< 5 s):
+### 1. Instant integrity, prime completeness, baseline, and witness verification (`< 5 s`)
+
+Python 3.9+ standard library only:
 
 ```sh
 ./verify.sh                     # full verification + 6-case planted-fault self-test
@@ -61,8 +66,31 @@ python3 verify.py               # digests, prime completeness, baselines, exact 
 python3 verify.py --self-test   # 6 planted faults rejected (exit 10 + VIOLATION:), control CONTROL_OK
 ```
 
+### 2. Full 100%-exact replay of every prime $p \le 2 \times 10^7$ (`verify_full.c` or `fac_a.c`/`fac_b.c`)
+
+To mechanically re-certify **every single one of the `1,270,607` primes** (zero sampling), `verify_full.c` checks exact 1-to-1 prime completeness against an independent odd sieve, verifies $k! \not\equiv -1 \pmod p$ for $1 \le k < f(p)$ and $f(p)! \equiv -1 \pmod p$ on all `693,009` lower-half primes ($f(p) \le (p-1)/2$, sorted by $f(p)$ for zero-waste batching), and verifies $k! \not\equiv -1 \pmod p$ plus the exact Wilson reflection witness on all `577,596` upper-half primes. It uses 32-wide AVX-512 FMA Barrett reduction when available and falls back cleanly to portable 64-bit integer arithmetic on non-AVX-512 CPUs:
+
+```sh
+# Build standalone full-range verifier (AVX-512 when supported, portable scalar fallback otherwise)
+gcc -O3 -march=native -std=gnu11 -Wall -Wextra -fopenmp verify_full.c -lm -o verify_full
+
+# Planted-fault self-test (< 0.1 s: catches lower-half f-1, lower-half f+1, upper-half f->p-1)
+./verify_full --self-test
+
+# Full exact verification of all 1,270,607 primes p <= 20,000,000
+# Measured wall time: 336.78 s on 4 CPU threads (AVX-512 FMA); scales linearly with OpenMP threads
+gzip -dc results/f_table_2e7.txt.gz | ./verify_full - 20000000
+
+# Independent full from-scratch recomputation via Engine A (451.44 s on 4 threads) and exact diff
+gcc -O3 -march=native -std=gnu11 -Wall -Wextra -fopenmp fac_a.c -lm -o fac_a
+./fac_a 20000000 /tmp/fac_a_2e7.txt && awk '{print $1, $2}' /tmp/fac_a_2e7.txt | diff -u <(gzip -dc results/f_table_2e7.txt.gz) -
+```
+
 ## Prior work and credits
 
+* **Yi Yu (Zenodo record [`10.5281/zenodo.25015701`](https://doi.org/10.5281/zenodo.25015701), 2026-12-09):**
+  exact $f(p)$ values for all primes $p \le 10^7$ (`664,579` primes; independently confirmed here,
+  with $(10^7, 2 \times 10^7]$ representing the new extension).
 * `backlands420` (`backlands420/erdos-1072-f-values-1e7`, 2026-12-23): exact $f(p)$ for all
   primes $p \le 10^7$ (all 6 cumulative rows reproduced identically here).
 * Bitmatico (erdosproblemaday.com `hs8nb3`, Zenodo `25578344`, 2026-12-23): exact table for
